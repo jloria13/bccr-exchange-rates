@@ -6,6 +6,16 @@ Modern installations should use pyproject.toml.
 """
 
 from setuptools import setup, find_packages
+import re
+from pathlib import Path
+
+# Read version from __init__.py
+init_file = Path(__file__).parent / "bccr_exchange_rates" / "__init__.py"
+version_match = re.search(r'^__version__\s*=\s*[\'"]([^\'"]*)[\'"]',
+                         init_file.read_text(), re.MULTILINE)
+if not version_match:
+    raise RuntimeError("Unable to find version string.")
+version = version_match.group(1)
 
 # Read README for long description
 with open("README.md", "r", encoding="utf-8") as fh:
@@ -13,7 +23,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="bccr-exchange-rates",
-    version="1.0.0",
+    version=version,
     author="Mauricio Loría",
     description="Python library for scraping Costa Rican exchange rates from BCCR",
     long_description=long_description,

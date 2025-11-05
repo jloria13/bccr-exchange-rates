@@ -18,7 +18,7 @@ Basic usage:
     >>> multimoney = search_entities("MultiMoney")
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 __author__ = "Mauricio Loría"
 __license__ = "MIT"
 

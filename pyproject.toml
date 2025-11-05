@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bccr-exchange-rates"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Python library for scraping Costa Rican exchange rates from Banco Central de Costa Rica (BCCR)"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -51,6 +51,9 @@ Documentation = "https://github.com/yourusername/bccr-exchange-rates#readme"
 
 [tool.setuptools]
 packages = ["bccr_exchange_rates"]
+
+[tool.setuptools.dynamic]
+version = {attr = "bccr_exchange_rates.__version__"}
 
 [tool.setuptools.package-data]
 bccr_exchange_rates = ["py.typed"]

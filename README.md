@@ -214,7 +214,41 @@ cd bccr-exchange-rates
 # Install in development mode
 pip install -e ".[dev]"
 
+# Run tests (if available)
+pytest tests/
+
+# Format code
+black bccr_exchange_rates
+
+# Lint code
+flake8 bccr_exchange_rates
+
+# Type check
+mypy bccr_exchange_rates
 ```
+
+### Release Process
+
+This project uses automated PyPI publishing via GitHub Actions. To create a new release:
+
+```bash
+# 1. Bump the version (patch, minor, or major)
+python scripts/bump_version.py patch
+
+# 2. Commit and push the version bump
+git add bccr_exchange_rates/__init__.py
+git commit -m "Bump version to x.x.x"
+git push origin <branch-name>
+
+# 3. Push the tag
+git push origin vx.x.x
+
+# 4. Create a GitHub Release from the tag
+# The GitHub Actions workflow will automatically build and publish to PyPI
+```
+
+For detailed release instructions, see [RELEASE.md](RELEASE.md).
+
 
 ## Contributing
 
